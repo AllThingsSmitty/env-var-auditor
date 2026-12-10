@@ -553,7 +553,7 @@ Dynamic key access (`process.env[someVar]`) where the key cannot be determined s
 
 ## Detection approach
 
-AST-based parsing via the TypeScript compiler API (via `ts-morph`), not regex. Handles all four access patterns:
+AST-based parsing (via `@babel/parser`, with TypeScript and JSX support), not regex. Handles all four access patterns:
 
 ```ts
 process.env.FOO; // member access

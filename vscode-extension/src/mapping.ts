@@ -16,7 +16,7 @@ export type FindingKind = 'readButUndeclared' | 'clientExposed' | 'declaredButUn
  * Computes a 0-based range for a finding.
  *
  * - `readButUndeclared` (`EnvAccess`) has an exact 1-based `line` and
- *   0-based `column` from ts-morph, so the range is exact and `name.length`
+ *   0-based `column` from the parser, so the range is exact and `name.length`
  *   wide.
  * - `clientExposed` (`ClientExposedVar`) and `declaredButUnread`
  *   (`EnvDeclaration`) only carry a 1-based `line`, no column, so the column
