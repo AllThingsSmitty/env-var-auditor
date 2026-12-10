@@ -138,12 +138,12 @@ export function resolveAccesses(
 
     // Group parsed accesses by their original file index. Matched by
     // normalized path rather than exact string equality: `access.file` comes
-    // back from ts-morph's `sourceFile.getFilePath()`, which standardizes
-    // slashes and lowercases the drive letter on Windows, while `f.path`
-    // here is whatever casing/separator the caller's `sourceFiles` list used
-    // (typically forward-slash from `glob`, but not guaranteed to agree on
-    // drive-letter case) — an exact-string mismatch here previously caused
-    // every parsed access to be silently dropped on Windows.
+    // back from the parser with backslashes converted to forward slashes,
+    // while `f.path` here is whatever casing/separator the caller's
+    // `sourceFiles` list used (typically forward-slash from `glob`, but not
+    // guaranteed to agree on drive-letter case) — an exact-string mismatch
+    // here previously caused every parsed access to be silently dropped on
+    // Windows.
     const indexByNormalizedPath = new Map(
       filesToParse.map((f, index) => [normalizePathForComparison(f.path), index]),
     );

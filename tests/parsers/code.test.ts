@@ -88,3 +88,23 @@ describe('parseCodeFiles — multi-file', () => {
     expect(barAccess?.isClientFile).toBe(true);
   });
 });
+
+describe('parseCodeFiles — parser robustness', () => {
+  it('recovers simple accesses from a file with an unrecoverable syntax error', () => {
+    const accesses = parse('const x = process.env.A + process.env["B"] +');
+    expect(accesses.map((a) => [a.name, a.accessType])).toEqual([
+      ['A', 'member'],
+      ['B', 'bracket'],
+    ]);
+  });
+
+  it('parses JSX inside a .ts file', () => {
+    const accesses = parse('const x = <div>{process.env.NEXT_PUBLIC_A}</div>;');
+    expect(accesses[0]).toMatchObject({ name: 'NEXT_PUBLIC_A', accessType: 'member' });
+  });
+
+  it('reports 1-based line and 0-based column', () => {
+    const accesses = parse('\n\n  const x = process.env.FOO;');
+    expect(accesses[0]).toMatchObject({ line: 3, column: 12 });
+  });
+});

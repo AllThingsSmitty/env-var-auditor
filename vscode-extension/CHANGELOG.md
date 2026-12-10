@@ -2,6 +2,14 @@
 
 All notable changes to the "Env Var Auditor" extension are documented here.
 
+## 0.1.5
+
+- Reduced the package size from about 5.7 MB to about 130 KB by replacing the
+  bundled TypeScript compiler with a lightweight parser. Detection results are
+  unchanged for valid files, and files that fail to parse still report simple
+  `process.env.NAME` and `process.env["NAME"]` accesses.
+- Files that mix JSX into `.ts` or type casts into `.tsx` now parse correctly.
+
 ## 0.1.4
 
 - Added automatic `web.config*` file parsing. Environment variables declared
