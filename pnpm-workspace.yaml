@@ -12,3 +12,4 @@ overrides:
   glob: '>=14.0.6'
   minimatch: '>=11.0.8'
   diff: '>=8.0.3'
+  c8: '>=10.1.3'
