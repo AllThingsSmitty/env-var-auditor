@@ -9,3 +9,6 @@ patchedDependencies:
 overrides:
   source-map-js: '>=1.2.2'
   serialize-javascript: '>=7.0.5'
+  glob: '>=14.0.6'
+  minimatch: '>=11.0.8'
+  diff: '>=8.0.3'
