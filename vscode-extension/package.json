@@ -93,17 +93,17 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "env-var-auditor": "workspace:*",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^22.0.0",
-    "@types/vscode": "^1.85.0",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.150.0",
     "@vscode/test-cli": "^0.0.11",
     "@vscode/test-electron": "^2.5.2",
-    "esbuild": "^0.28.0",
-    "minimatch": "^10.2.2",
-    "mocha": "^11.1.0",
-    "typescript": "^5.6.0",
-    "sharp": "^0.35.4",
-    "vitest": "^4.1.11"
+    "env-var-auditor": "workspace:*",
+    "esbuild": "^0.28.2",
+    "minimatch": "^11.0.8",
+    "mocha": "^11.8.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   }
 }
